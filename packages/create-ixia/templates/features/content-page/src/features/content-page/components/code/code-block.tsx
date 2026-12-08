@@ -3,6 +3,20 @@ import { useContext } from 'react'
 
 import { CodeExampleContext } from './code-example-context'
 import { getCodeSnippet } from './code-snippet'
+import type { CodeSnippet } from './code-snippet'
+
+// Rebuilt around the code's own children so a registered `code` component doesn't restyle it.
+function renderSource(snippet: CodeSnippet, props: React.ComponentProps<'pre'>) {
+  return (
+    <pre {...props}>
+      <code className={snippet.className}>{snippet.children}</code>
+    </pre>
+  )
+}
+
+function getItems(snippet: CodeSnippet, props: React.ComponentProps<'pre'>) {
+  return [{ code: snippet.text, content: renderSource(snippet, props), id: 'code', label: 'Code' }]
+}
 
 /**
  * A `pre` replacement for Markdown and MDX: one headerless code window with a copy action.
@@ -16,20 +30,12 @@ function ContentCodeBlock({ children, ...props }: React.ComponentProps<'pre'>) {
     return <pre {...props}>{children}</pre>
   }
 
-  // Rebuilt around the code's own children so a registered `code` component doesn't restyle it.
-  const source = (
-    <pre {...props}>
-      <code className={snippet.className}>{snippet.children}</code>
-    </pre>
-  )
   if (insideExample) {
-    return source
+    return renderSource(snippet, props)
   }
 
-  const items = [{ code: snippet.text, content: source, id: 'code', label: 'Code' }]
-
   return (
-    <CodeBlock items={items} className="my-md">
+    <CodeBlock items={getItems(snippet, props)} className="my-md">
       <CodeBlock.Window>
         <CodeBlock.Actions>
           <CodeBlock.Copy />

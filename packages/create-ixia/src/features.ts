@@ -61,8 +61,8 @@ export interface Feature {
 export const FEATURES: Feature[] = [
   {
     dependencies: {
-      '@better-auth/drizzle-adapter': '^1.7.25',
-      'better-auth': '^1.7.25',
+      '@better-auth/drizzle-adapter': '^1.7.29',
+      'better-auth': '^1.7.29',
     },
     env: [
       {
@@ -89,10 +89,10 @@ export const FEATURES: Feature[] = [
   },
   {
     devDependencies: {
-      '@commitlint/cli': '^21.2.4',
-      '@commitlint/config-conventional': '^21.2.4',
-      commitizen: '^4.3.2',
-      'cz-conventional-changelog': '^3.3.0',
+      '@commitlint/cli': '^21.3.0',
+      '@commitlint/config-conventional': '^21.3.0',
+      commitizen: '^6.0.0',
+      'cz-conventional-changelog': '^6.1.1',
     },
     hint: 'Commitizen, commitlint, and conventional commits',
     id: 'commit-tooling',
@@ -139,10 +139,10 @@ export const FEATURES: Feature[] = [
   },
   {
     dependencies: {
-      '@inlang/paraglide-js-react': '^1.0.4',
+      '@inlang/paraglide-js-react': '^1.0.5',
     },
     devDependencies: {
-      '@inlang/paraglide-js': '^3.2.2',
+      '@inlang/paraglide-js': '^3.5.0',
     },
     hint: 'Compiled, type-safe i18n (English + Japanese to start)',
     id: 'localization',
@@ -155,7 +155,7 @@ export const FEATURES: Feature[] = [
   },
   {
     dependencies: {
-      '@tanstack/markdown': '1.2.0',
+      '@tanstack/markdown': '1.2.1',
     },
     group: 'markdown',
     hint: 'Plain Markdown rendered at runtime from any string. No build step, no JSX.',
@@ -174,8 +174,8 @@ export const FEATURES: Feature[] = [
       '@content-collections/mdx': '^0.2.2',
     },
     devDependencies: {
-      '@content-collections/core': '^0.15.3',
-      '@content-collections/vite': '^0.3.1',
+      '@content-collections/core': '^0.15.5',
+      '@content-collections/vite': '^0.3.2',
       '@types/mdast': '^4.0.4',
       'github-slugger': '^2.0.0',
       'mdast-util-to-string': '^4.0.0',
@@ -199,7 +199,7 @@ export const FEATURES: Feature[] = [
   },
   {
     dependencies: {
-      '@neondatabase/serverless': '^1.2.1',
+      '@neondatabase/serverless': '^1.2.2',
       'drizzle-orm': '^0.45.4',
       pg: '^8.23.1',
     },
@@ -234,14 +234,14 @@ export const FEATURES: Feature[] = [
   },
   {
     devDependencies: {
-      '@storybook/addon-a11y': '^10.6.7',
-      '@storybook/addon-docs': '^10.6.7',
-      '@storybook/addon-themes': '^10.6.7',
-      '@storybook/addon-vitest': '^10.6.7',
-      '@storybook/react-vite': '^10.6.7',
+      '@storybook/addon-a11y': '^11.0.2',
+      '@storybook/addon-docs': '^11.0.2',
+      '@storybook/addon-themes': '^11.0.2',
+      '@storybook/addon-vitest': '^11.0.2',
+      '@storybook/react-vite': '^11.0.2',
       '@vitest/browser-playwright': 'catalog:',
-      playwright: '^1.65.1',
-      storybook: '^10.6.7',
+      playwright: '^1.65.2',
+      storybook: '^11.0.2',
     },
     hint: 'Component development and visual testing',
     id: 'storybook',
@@ -255,10 +255,10 @@ export const FEATURES: Feature[] = [
   {
     devDependencies: {
       '@testing-library/dom': '^10.4.2',
-      '@testing-library/jest-dom': '^7.0.1',
+      '@testing-library/jest-dom': '^8.0.0',
       '@testing-library/react': '^16.3.3',
       jsdom: '^31.0.1',
-      playwright: '^1.65.1',
+      playwright: '^1.65.2',
     },
     hint: 'Unit and browser tests with Testing Library',
     id: 'testing',
