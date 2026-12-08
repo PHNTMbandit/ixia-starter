@@ -282,8 +282,8 @@ importers:
         specifier: ^0.45.4
         version: 0.45.4(@neondatabase/serverless@1.2.2)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1)
       ixia-ui-react:
-        specifier: 2.9.0
-        version: 2.9.0(a14e8181af4e11f9b44672bd5780aae1)
+        specifier: 2.10.0
+        version: 2.10.0(a14e8181af4e11f9b44672bd5780aae1)
       nitro:
         specifier: 3.0.261103-rc
         version: 3.0.261103-rc
@@ -5395,10 +5395,11 @@ packages:
     resolution: {integrity: sha512-7atWPjhGEIX3JEtMrOYd8TKzboYlq+5sNbdl9POiLYOI14G5HZiQbZP0Xj5EZdrufQVXfJlpTV0hys0CuxwxZw==}
     engines: {node: ^18.17 || >=20.6.1}
 
-  ixia-ui-react@2.9.0:
-    resolution: {integrity: sha512-HwjvzUUDqtWZNTzmiXa0AKQ/yWvh3uVGEBJIHrpnsEte9akm1Vi8iFDWI/tjdYaXdc5CDxAMimW8nfMRmJPMhw==}
+  ixia-ui-react@2.10.0:
+    resolution: {integrity: sha512-1lAPvb50csBcxzqZ2Gag4ZNDsBS+/hljeun+z8ULzYjiK2a9VSwqzDrG4KWT+db6/0JU4UFe3Q1Bm2evQjj1Qw==}
     peerDependencies:
       '@daypicker/react': ^10.0.2
+      '@deck.gl-community/editable-layers': ^9.4.10
       '@deck.gl/core': ^9.4.1
       '@deck.gl/google-maps': ^9.4.1
       '@dnd-kit/dom': ^0.5.3
@@ -5420,6 +5421,8 @@ packages:
       zod: ^4.6.7
     peerDependenciesMeta:
       '@daypicker/react':
+        optional: true
+      '@deck.gl-community/editable-layers':
         optional: true
       '@deck.gl/core':
         optional: true
@@ -11839,7 +11842,7 @@ snapshots:
       lodash.isstring: 4.0.1
       lodash.uniqby: 4.7.0
 
-  ixia-ui-react@2.9.0(a14e8181af4e11f9b44672bd5780aae1):
+  ixia-ui-react@2.10.0(a14e8181af4e11f9b44672bd5780aae1):
     dependencies:
       '@base-ui/react': 1.9.0(@date-fns/tz@1.5.0)(@types/react@19.3.3)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@phosphor-icons/react': 2.1.10(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
