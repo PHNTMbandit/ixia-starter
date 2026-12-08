@@ -18,6 +18,7 @@ class LayoutObserverMock {
 describe('markdown lite', () => {
   it('renders without a router, with heading ids that a table of contents can target', () => {
     expect.hasAssertions()
+
     try {
       vi.stubGlobal('ResizeObserver', LayoutObserverMock)
       vi.stubGlobal('IntersectionObserver', LayoutObserverMock)
@@ -43,15 +44,19 @@ describe('markdown lite', () => {
 
   it('accepts a string and a parsed document alike', () => {
     expect.hasAssertions()
+
     const { rerender } = render(<Markdown content="## From a string" />)
 
     expect(screen.getByRole('heading', { name: 'From a string' })).toBeInTheDocument()
+
     rerender(<Markdown content={parseMarkdownDocument('## From a document')} />)
+
     expect(screen.getByRole('heading', { name: 'From a document' })).toBeInTheDocument()
   })
 
   it('supports native comment components and callouts rather than an HTML handler', () => {
     expect.hasAssertions()
+
     const content =
         '<!-- ::start:notice title="Notice" -->\n**Important**\n<!-- ::end:notice -->\n\n> [!TIP]\n> Remember this.',
       components = {
@@ -77,6 +82,7 @@ describe('markdown lite', () => {
 
   it('gives fenced code a copy action through the shared code block', () => {
     expect.hasAssertions()
+
     render(
       <Markdown content={'```ts\nconst answer = 42\n```'} components={{ pre: ContentCodeBlock }} />,
     )

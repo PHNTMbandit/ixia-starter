@@ -12,6 +12,48 @@ interface MdxJsxElement {
   children: unknown[]
 }
 
+interface EsmStatement {
+  type: string
+  specifiers?: { local: { name: string } }[]
+}
+
+interface EsmNode {
+  type: 'mdxjsEsm'
+  data?: { estree?: { body: EsmStatement[] } }
+}
+
+function isEsm(node: unknown): node is EsmNode {
+  return typeof node === 'object' && node !== null && 'type' in node && node.type === 'mdxjsEsm'
+}
+
+function keepNewSpecifiers(statement: EsmStatement, imported: Set<string>) {
+  if (statement.type !== 'ImportDeclaration' || !statement.specifiers?.length) {
+    return true
+  }
+
+  statement.specifiers = statement.specifiers.filter(({ local }) => {
+    if (imported.has(local.name)) {
+      return false
+    }
+    imported.add(local.name)
+    return true
+  })
+  return statement.specifiers.length > 0
+}
+
+// MDX hoists every fence's imports into one module. Compile each binding once; Code tabs keep the source.
+function dedupeImports<Node>(nodes: Node[], imported: Set<string>) {
+  return nodes.filter((node) => {
+    const estree = isEsm(node) && node.data?.estree
+    if (!estree) {
+      return true
+    }
+
+    estree.body = estree.body.filter((statement) => keepNewSpecifiers(statement, imported))
+    return estree.body.length > 0
+  })
+}
+
 function isPreviewFence({ lang, meta }: Code) {
   return Boolean(lang && PREVIEW_LANGUAGES.has(lang) && PREVIEW_FLAG.test(meta ?? ''))
 }
@@ -62,6 +104,9 @@ function createCodeExample(fence: Code, preview: RootContent[]) {
 
 function createTransformer(parse: Processor['parse']) {
   return (tree: Root) => {
+    const imported = new Set<string>()
+    tree.children = dedupeImports(tree.children, imported)
+
     visit(tree, 'code', (node, index, parent) => {
       if (!parent || index === undefined || !isPreviewFence(node)) {
         return undefined
@@ -74,7 +119,7 @@ function createTransformer(parse: Processor['parse']) {
         return undefined
       }
 
-      siblings[index] = createCodeExample(node, unwrapParagraphs(preview))
+      siblings[index] = createCodeExample(node, dedupeImports(unwrapParagraphs(preview), imported))
       return [SKIP, index + 1]
     })
   }

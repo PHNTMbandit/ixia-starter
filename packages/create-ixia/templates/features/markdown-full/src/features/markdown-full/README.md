@@ -93,6 +93,10 @@ tree, plugins that run later, such as Highlight, still process it.
 Preview JSX does not receive Markdown paragraph wrappers, including inside compound components.
 Use explicit `<p>` elements when the example needs paragraphs.
 
+Imports at the top of a preview fence show in its Code tab and are compiled with the page. Each
+fence can repeat an import that another fence or the page already declares; the binding is compiled
+once.
+
 ## Extra plugins
 
 `compileMdxDocument(context, document, options)` takes the `@content-collections/mdx` options. Rehype
