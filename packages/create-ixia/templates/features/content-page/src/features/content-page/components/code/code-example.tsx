@@ -15,26 +15,28 @@ function isPreview(slot: React.ReactNode) {
   return isValidElement(slot) && slot.type === ContentCodeExamplePreview
 }
 
+function getItems({ children, code }: ContentCodeExampleProps) {
+  const slots = Children.toArray(children)
+  return [
+    {
+      code,
+      content: (
+        <CodeExampleContext value>{slots.filter((slot) => !isPreview(slot))}</CodeExampleContext>
+      ),
+      id: 'code',
+      label: 'Code',
+    },
+    { code, content: slots.filter(isPreview), id: 'preview', label: 'Preview' },
+  ]
+}
+
 /**
  * Code and Preview tabs for a `tsx preview` fence. Register it as the MDX component
  * `CodeExample`; `remarkCodePreview` generates the element and both of its children.
  */
-function ContentCodeExampleRoot({ children, code }: ContentCodeExampleProps) {
-  const slots = Children.toArray(children),
-    items = [
-      {
-        code,
-        content: (
-          <CodeExampleContext value>{slots.filter((slot) => !isPreview(slot))}</CodeExampleContext>
-        ),
-        id: 'code',
-        label: 'Code',
-      },
-      { code, content: slots.filter(isPreview), id: 'preview', label: 'Preview' },
-    ]
-
+function ContentCodeExampleRoot(props: ContentCodeExampleProps) {
   return (
-    <CodeBlock items={items} className="my-md">
+    <CodeBlock items={getItems(props)} className="my-md">
       <CodeBlock.Header>
         <CodeBlock.Tabs />
       </CodeBlock.Header>

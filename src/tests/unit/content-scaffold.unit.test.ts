@@ -83,6 +83,7 @@ describe('scaffold dependency versions', () => {
     { features: ['markdown-lite'], label: 'with Markdown Lite' },
   ])('matches root versions $label', async ({ features }) => {
     expect.hasAssertions()
+
     const targetDir = await generate(features),
       repositoryDir = path.resolve(import.meta.dirname, '../../..')
 
@@ -123,6 +124,7 @@ describe('markdown lite and full scaffolding', () => {
     'installs $flavor with the shared content page for $features',
     async ({ features, flavor, other }) => {
       expect.hasAssertions()
+
       const targetDir = await generate(features),
         read = (file: string) => readFile(path.join(targetDir, file), 'utf8')
 
@@ -146,6 +148,7 @@ describe('markdown lite and full scaffolding', () => {
             'src/routes/content.$slug.tsx',
           ].map((file) => access(path.join(targetDir, file))),
         )
+
         await expect(access(path.join(targetDir, 'src/features', other))).rejects.toThrow(/ENOENT/)
 
         expect(viteConfig).not.toContain('#if')
@@ -199,6 +202,7 @@ describe('highlight scaffolding', () => {
 
   it('wires the highlighter into the root, content collections and package', async () => {
     expect.hasAssertions()
+
     const targetDir = await generate(['highlight']),
       read = (file: string) => readFile(path.join(targetDir, file), 'utf8')
 
@@ -221,6 +225,7 @@ describe('highlight scaffolding', () => {
 
   it('leaves the highlighter out of projects without it', async () => {
     expect.hasAssertions()
+
     const targetDir = await generate(['markdown-full']),
       read = (file: string) => readFile(path.join(targetDir, file), 'utf8')
 
@@ -256,6 +261,7 @@ describe('coding-agent instructions', () => {
     { features: ['auth', 'highlight'], label: 'with optional features' },
   ])('provides usable guidance $label', async ({ features }) => {
     expect.hasAssertions()
+
     const targetDir = await generate(features),
       read = (file: string) => readFile(path.join(targetDir, file), 'utf8')
 
@@ -320,6 +326,7 @@ describe('github actions scaffolding', () => {
     },
   ])('keeps the generated workflow in sync $label', async (scenario) => {
     expect.hasAssertions()
+
     const targetDir = await generate(scenario.features),
       repositoryDir = path.resolve(import.meta.dirname, '../../..')
 
@@ -361,6 +368,7 @@ describe('github actions scaffolding', () => {
 
   it('does not add CI when the feature is not selected', async () => {
     expect.hasAssertions()
+
     const targetDir = await generate([])
 
     try {

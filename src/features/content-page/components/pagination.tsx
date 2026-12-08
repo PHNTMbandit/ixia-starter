@@ -8,19 +8,21 @@ import type { ContentPageData } from '../types'
 type PaginationLinkProps = Omit<React.ComponentProps<typeof Button>, 'render'>
 
 function PaginationRoot(props: React.ComponentProps<typeof ButtonGroup>) {
-  return <ButtonGroup variant="secondary" tone="neutral" {...props} />
+  return <ButtonGroup {...props} />
 }
 
 function PaginationLink({ page, ...props }: PaginationLinkProps & { page?: ContentPageData }) {
   const { link } = useContentPage()
   if (!page) {
-    return <Button {...props} disabled nativeButton />
+    return <Button variant="secondary" tone="neutral" {...props} disabled nativeButton />
   }
   if (!link) {
     throw new Error('ContentPage.Pagination requires a `link` prop on <ContentPage>.')
   }
   return (
     <Button
+      variant="secondary"
+      tone="neutral"
       title={page.title}
       nativeButton={false}
       // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- The rendered element is a navigation link.
