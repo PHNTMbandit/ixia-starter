@@ -35,14 +35,14 @@
     "start": "node ./dist/index.mjs"
   },
   "dependencies": {
-    "@clack/prompts": "^1.9.0",
+    "@clack/prompts": "^1.9.1",
     "picocolors": "^1.1.1"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
-    "typescript": "^7.0.2",
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
     "@vitest/browser-playwright": "catalog:",
-    "playwright": "^1.65.1",
+    "playwright": "^1.66.1",
     "vitest": "catalog:"
   },
   "engines": {
